@@ -66,5 +66,35 @@ Bedrock updates the image tag that is referred in the high level definition, for
 
 When the user/operator is ready to promote this dev environment to QA, depending on the rules for this environment, they may kick off a release for QA which will perform the repeat steps as above for the QA environment, and the cycle continues. 
 
+## How do I generate a deploy key for flux?
+
+First, generate an ssh key locally:
+```
+$ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+```
+This creates a new ssh key, using the provided email as a label.
+
+```
+> Generating public/private rsa key pair.
+```
+
+When you're prompted to "Enter a file in which to save the key," enter any name for this file. It will be saved in your current directory. 
+
+Now, start the ssh-agent in the background
+
+```
+$ eval "$(ssh-agent -s)"
+```
+
+Add your private key to the ssh-agent:
+
+```
+$ ssh-add -K <path to your newly created private key>
+```
+
+Now we're ready to add this deploy key to the repository. If you're using GitHub, navigate to the repository's settings and click on `Deploy Keys` > `Add deploy key` and paste the newly created **public** key, with any title. Make sure to give write access to this deploy key as flux will [show errors otherwise](https://github.com/weaveworks/flux/issues/1139#issuecomment-416542718). If you're using Azure DevOps, the steps are documented [here](https://docs.microsoft.com/en-us/azure/devops/repos/git/use-ssh-keys-to-authenticate?view=azure-devops). 
+
+When you're ready to start a deployment via terraform, copy the path to the private key you created using these steps above and use it for `gitops_ssh_key` in `terraform.tfvars`. (More info [here](https://github.com/Microsoft/bedrock/tree/master/cluster/azure#edit-configuration-values))
+
 
 
