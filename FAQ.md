@@ -1,5 +1,3 @@
-## Frequently Asked Questions
-- [Frequently Asked Questions](#frequently-asked-questions)
 - [Why do I need Bedrock?](#why-do-i-need-bedrock)
 - [How does Bedrock automate deployment and make sure clusters are up to date?](#how-does-bedrock-automate-deployment-and-make-sure-clusters-are-up-to-date)
 - [How do I use an orchestrator besides Azure DevOps?](#how-do-i-use-an-orchestrator-besides-azure-devops)
