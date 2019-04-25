@@ -1,3 +1,19 @@
+Frequently Asked Questions
+- [Why do I need Bedrock?](#why-do-i-need-bedrock)
+- [How does Bedrock automate deployment and make sure clusters are upto date?](#how-does-bedrock-automate-deployment-and-make-sure-clusters-are-upto-date)
+- [How do I use an orchestrator besides Azure DevOps?](#how-do-i-use-an-orchestrator-besides-azure-devops)
+- [What is a high level definition (HLD)?](#what-is-a-high-level-definition-hld)
+- [What is Fabrikate?](#what-is-fabrikate)
+- [How do I get started on making a high level definition (HLD)?](#how-do-i-get-started-on-making-a-high-level-definition-hld)
+- [What are environments?](#what-are-environments)
+- [How does the high level definition (HLD) support multiple environments and clusters?](#how-does-the-high-level-definition-hld-support-multiple-environments-and-clusters)
+- [How does the HLD support multiple environments on a single cluster?](#how-does-the-hld-support-multiple-environments-on-a-single-cluster)
+- [How are environments created?](#how-are-environments-created)
+- [What is environment promotion?](#what-is-environment-promotion)
+- [How does bedrock perform environment promotion?](#how-does-bedrock-perform-environment-promotion)
+- [How do I generate a deploy key for flux?](#how-do-i-generate-a-deploy-key-for-flux)
+
+
 ## Why do I need Bedrock?
 
 Bedrock is a set of automation, tooling and infrastructure for deploying production-level Kubernetes clusters with a GitOps flow. The goal is to make development teams productive through automating DevOps best practices through Continuous Integration and Continuous Delivery. As a developer, a commit into application code will pass through the GitOps pipeline and end up in production Kubernetes cluster with a single approval click or code commit. 
