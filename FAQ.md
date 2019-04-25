@@ -1,20 +1,63 @@
-- [Why do I need Bedrock?](#why-do-i-need-bedrock)
-- [How does Bedrock automate deployment and make sure clusters are up to date?](#how-does-bedrock-automate-deployment-and-make-sure-clusters-are-up-to-date)
-- [How do I use an orchestrator besides Azure DevOps?](#how-do-i-use-an-orchestrator-besides-azure-devops)
-- [What is Fabrikate?](#what-is-fabrikate)
-- [What is a high level definition (HLD)?](#what-is-a-high-level-definition-hld)
-- [How do I get started on making a high level definition (HLD)?](#how-do-i-get-started-on-making-a-high-level-definition-hld)
-- [What are environments?](#what-are-environments)
-- [How does the high level definition (HLD) support multiple environments and clusters?](#how-does-the-high-level-definition-hld-support-multiple-environments-and-clusters)
-- [How does the HLD support multiple environments on a single cluster?](#how-does-the-hld-support-multiple-environments-on-a-single-cluster)
-- [What is environment promotion?](#what-is-environment-promotion)
-- [How does bedrock perform environment promotion?](#how-does-bedrock-perform-environment-promotion)
-- [How do I generate a deploy key for flux?](#how-do-i-generate-a-deploy-key-for-flux)
+* [General](#general)
+    * [Why Bedrock?](#why-bedrock)
+    * [Who is Bedrock for?](#who-is-bedrock-for)
+* [Setup](#setup)
+    * [How do I generate a deploy key for flux?](#how-do-i-generate-a-deploy-key-for-flux)
+* [GitOps](#gitops)
+    * [How does Bedrock automate deployment and make sure clusters are up to date?](#how-does-bedrock-automate-deployment-and-make-sure-clusters-are-up-to-date)
+    * [How do I use an orchestrator besides Azure DevOps?](#how-do-i-use-an-orchestrator-besides-azure-devops)
+    * [What are environments?](#what-are-environments)
+    * [What is Fabrikate?](#what-is-fabrikate)
+    * [What is a high level definition (HLD)?](#what-is-a-high-level-definition-hld)
+    * [How do I get started on making a high level definition (HLD)?](#how-do-i-get-started-on-making-a-high-level-definition-hld)
+    * [How does the high level definition (HLD) support multiple environments and clusters?](#how-does-the-high-level-definition-hld-support-multiple-environments-and-clusters)
+    * [How does the HLD support multiple environments on a single cluster?](#how-does-the-hld-support-multiple-environments-on-a-single-cluster)
+    * [What is environment promotion?](#what-is-environment-promotion)
+    * [How does bedrock perform environment promotion?](#how-does-bedrock-perform-environment-promotion)
 
+# General
 
-## Why do I need Bedrock?
+## Why Bedrock?
 
 Bedrock is a set of automation, tooling and infrastructure for deploying production-level Kubernetes clusters with a GitOps flow. The goal is to make development teams productive through automating DevOps best practices through Continuous Integration and Continuous Delivery. As a developer, a commit into application code will pass through the GitOps pipeline and end up in production Kubernetes cluster with a single approval click or code commit. 
+
+## Who is Bedrock for?
+_**TODO**_
+
+# Setup 
+
+## How do I generate a deploy key for flux?
+
+First, generate an ssh key locally:
+```
+$ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
+```
+This creates a new ssh key, using the provided email as a label.
+
+```
+> Generating public/private rsa key pair.
+```
+
+When you're prompted to "Enter a file in which to save the key," enter any name for this file. It will be saved in your current directory. 
+
+Now, start the ssh-agent in the background
+
+```
+$ eval "$(ssh-agent -s)"
+```
+
+Add your private key to the ssh-agent:
+
+```
+$ ssh-add -K <path to your newly created private key>
+```
+
+Now we're ready to add this deploy key to the repository. If you're using GitHub, navigate to the repository's settings and click on `Deploy Keys` > `Add deploy key` and paste the newly created **public** key, with any title. Make sure to give write access to this deploy key as flux will [show errors otherwise](https://github.com/weaveworks/flux/issues/1139#issuecomment-416542718). If you're using Azure DevOps, the steps are documented [here](https://docs.microsoft.com/en-us/azure/devops/repos/git/use-ssh-keys-to-authenticate?view=azure-devops). 
+
+When you're ready to start a deployment via terraform, copy the path to the private key you created using these steps above and use it for `gitops_ssh_key` in `terraform.tfvars`. (More info [here](https://github.com/Microsoft/bedrock/tree/master/cluster/azure#edit-configuration-values))
+
+
+# GitOps
 
 ## How does Bedrock automate deployment and make sure clusters are up to date? 
 
@@ -23,6 +66,10 @@ Bedrock uses [Flux](https://github.com/weaveworks/flux) to synchronize all manif
 ## How do I use an orchestrator besides Azure DevOps? 
 
 Bedrock at the moment is setup to work end-to-end with Azure DevOps, but plans are in place to support Travis, CircleCI, Jenkins, Spinnaker, Tekton and Brigade. We're also welcoming pull requests for anything that is currently not supported. 
+
+## What are environments?
+
+Different environments are needed for an application to have fool proof deployment and user experience, for example a different environment for production and development. Bedrock supports deploying multiple platforms using the terraform config in [azure-multiple-clusters](https://github.com/Microsoft/bedrock/tree/master/cluster/environments/azure-multiple-clusters). 
 
 ## What is Fabrikate?
 
@@ -35,10 +82,6 @@ High level definition is a description of the Kubernetes deployment which includ
 ## How do I get started on making a high level definition (HLD)? 
 
 [Here](https://github.com/Microsoft/fabrikate#getting-started) is a good guide on how to get started writing a high level definition. 
-
-## What are environments?
-
-Different environments are needed for an application to have fool proof deployment and user experience, for example a different environment for production and development. Bedrock supports deploying multiple platforms using the terraform config in [azure-multiple-clusters](https://github.com/Microsoft/bedrock/tree/master/cluster/environments/azure-multiple-clusters). 
 
 ## How does the high level definition (HLD) support multiple environments and clusters?
 
@@ -75,35 +118,3 @@ Bedrock updates the image tag that is referred in the high level definition, for
 These steps can be repeated for `n` amount of environment promotions depending on the number of Kubernetes environments a dev team maintains for an application. 
 
 When the user/operator is ready to promote this dev environment to QA, depending on the rules for this environment, they may kick off a release for QA which will perform the repeat steps as above for the QA environment, and the cycle continues. 
-
-## How do I generate a deploy key for flux?
-
-First, generate an ssh key locally:
-```
-$ ssh-keygen -t rsa -b 4096 -C "your_email@example.com"
-```
-This creates a new ssh key, using the provided email as a label.
-
-```
-> Generating public/private rsa key pair.
-```
-
-When you're prompted to "Enter a file in which to save the key," enter any name for this file. It will be saved in your current directory. 
-
-Now, start the ssh-agent in the background
-
-```
-$ eval "$(ssh-agent -s)"
-```
-
-Add your private key to the ssh-agent:
-
-```
-$ ssh-add -K <path to your newly created private key>
-```
-
-Now we're ready to add this deploy key to the repository. If you're using GitHub, navigate to the repository's settings and click on `Deploy Keys` > `Add deploy key` and paste the newly created **public** key, with any title. Make sure to give write access to this deploy key as flux will [show errors otherwise](https://github.com/weaveworks/flux/issues/1139#issuecomment-416542718). If you're using Azure DevOps, the steps are documented [here](https://docs.microsoft.com/en-us/azure/devops/repos/git/use-ssh-keys-to-authenticate?view=azure-devops). 
-
-When you're ready to start a deployment via terraform, copy the path to the private key you created using these steps above and use it for `gitops_ssh_key` in `terraform.tfvars`. (More info [here](https://github.com/Microsoft/bedrock/tree/master/cluster/azure#edit-configuration-values))
-
-
