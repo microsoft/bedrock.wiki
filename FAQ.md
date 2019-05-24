@@ -59,7 +59,7 @@ When you're ready to start a deployment via terraform, copy the path to the priv
 
 ## How do I edit the flux deployment details? 
 
-There should be a folder in the directory where you ran terraform apply from, something named <cluster_name>-flux, open this folder in VS code and find the nested file: <cluster_name>-flux/flux/chart/flux/manifests/flux/templates/deployment.yaml 
+There should be a folder in the directory where you ran terraform apply from, something named `<cluster_name>-flux`, open this folder in VS code and find the nested file: `<cluster_name>-flux/flux/chart/flux/manifests/flux/templates/deployment.yaml` 
 
 Scroll near the bottom and you will see all the settings you configured during terraform apply, you can modify the repo here or the branch, git poll interval, git path etc.
 
