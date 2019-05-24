@@ -3,6 +3,7 @@
     * [Who is Bedrock for?](#who-is-bedrock-for)
 * [Setup](#setup)
     * [How do I generate a deploy key for flux?](#how-do-i-generate-a-deploy-key-for-flux)
+    * [How do I edit the flux deployment details?](#how-do-i-edit-the-flux-deployment-details)
 * [GitOps](#gitops)
     * [How does Bedrock automate deployment and make sure clusters are up to date?](#how-does-bedrock-automate-deployment-and-make-sure-clusters-are-up-to-date)
     * [How do I use an orchestrator besides Azure DevOps?](#how-do-i-use-an-orchestrator-besides-azure-devops)
@@ -55,6 +56,14 @@ $ ssh-add -K <path to your newly created private key>
 Now we're ready to add this deploy key to the repository. If you're using GitHub, navigate to the repository's settings and click on `Deploy Keys` > `Add deploy key` and paste the newly created **public** key, with any title. Make sure to give write access to this deploy key as flux will [show errors otherwise](https://github.com/weaveworks/flux/issues/1139#issuecomment-416542718). If you're using Azure DevOps, the steps are documented [here](https://docs.microsoft.com/en-us/azure/devops/repos/git/use-ssh-keys-to-authenticate?view=azure-devops). 
 
 When you're ready to start a deployment via terraform, copy the path to the private key you created using these steps above and use it for `gitops_ssh_key` in `terraform.tfvars`. (More info [here](https://github.com/Microsoft/bedrock/tree/master/cluster/azure#edit-configuration-values))
+
+## How do I edit the flux deployment details? 
+
+There should be a folder in the directory where you ran terraform apply from, something named <cluster_name>-flux, open this folder in VS code and find the nested file: <cluster_name>-flux/flux/chart/flux/manifests/flux/templates/deployment.yaml 
+
+Scroll near the bottom and you will see all the settings you configured during terraform apply, you can modify the repo here or the branch, git poll interval, git path etc.
+
+Then run `kubectl apply -f <cluster_name>-flux/flux/chart/flux/manifests/flux/templates/ -n flux`
 
 
 # GitOps
