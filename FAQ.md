@@ -4,6 +4,7 @@
 * [Setup](#setup)
     * [How do I generate a deploy key for flux?](#how-do-i-generate-a-deploy-key-for-flux)
     * [How do I edit the flux deployment details?](#how-do-i-edit-the-flux-deployment-details)
+    * [How do I edit the deploy key for an existing flux instance?](#how-do-i-edit-the-deploy-key-for-an-existing-flux-instance)
 * [GitOps](#gitops)
     * [How does Bedrock automate deployment and make sure clusters are up to date?](#how-does-bedrock-automate-deployment-and-make-sure-clusters-are-up-to-date)
     * [How do I use an orchestrator besides Azure DevOps?](#how-do-i-use-an-orchestrator-besides-azure-devops)
@@ -60,6 +61,15 @@ When you're ready to start a deployment via terraform, copy the path to the priv
 ## How do I edit the flux deployment details? 
 
 Run command `k edit deployment/flux -n flux` to load the deployment file for flux, and make the necessary modifications. Then exit out of the editor as you save the file, and run `k describe deployment flux -n flux` to make sure your changes are reflected in the flux instance!
+
+## How do I edit the deploy key for an existing flux instance?
+
+Make sure you have the full absolute path to your new deploy key. Then run the following command:
+```
+kubectl create secret generic flux-ssh --from-file=identity="<absolute-path-to-your-newly-created-deploy-key>" -n flux
+```
+
+If you get error that the key already exists, run `k delete secret flux-ssh -n flux` and then try the command above once again.
 
 
 # GitOps
