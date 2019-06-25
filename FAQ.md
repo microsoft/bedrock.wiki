@@ -60,7 +60,7 @@ When you're ready to start a deployment via terraform, copy the path to the priv
 
 ## How do I edit the flux deployment details? 
 
-Run command `k edit deployment/flux -n flux` to load the deployment file for flux, and make the necessary modifications. Then exit out of the editor as you save the file, and run `k describe deployment flux -n flux` to make sure your changes are reflected in the flux instance!
+Run command `kubectl edit deployment/flux -n flux` to load the deployment file for flux, and make the necessary modifications. Then exit out of the editor as you save the file, and run `kubectl describe deployment flux -n flux` to make sure your changes are reflected in the flux instance!
 
 ## How do I edit the deploy key for an existing flux instance?
 
@@ -69,7 +69,7 @@ Make sure you have the full absolute path to your new deploy key. Then run the f
 kubectl create secret generic flux-ssh --from-file=identity="<absolute-path-to-your-newly-created-deploy-key>" -n flux
 ```
 
-If you get error that the key already exists, run `k delete secret flux-ssh -n flux` and then try the command above once again.
+If you get error that the key already exists, run `kubectl delete secret flux-ssh -n flux` and then try the command above once again.
 
 
 # GitOps
