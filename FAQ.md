@@ -1,6 +1,5 @@
 * [General](#general)
     * [Why Bedrock?](#why-bedrock)
-    * [Who is Bedrock for?](#who-is-bedrock-for)
 * [Setup](#setup)
     * [How do I generate a deploy key for flux?](#how-do-i-generate-a-deploy-key-for-flux)
     * [How do I edit the flux deployment details?](#how-do-i-edit-the-flux-deployment-details)
@@ -22,9 +21,6 @@
 ## Why Bedrock?
 
 Bedrock is a set of automation, tooling and infrastructure for deploying production-level Kubernetes clusters with a GitOps flow. The goal is to make development teams productive through automating DevOps best practices through Continuous Integration and Continuous Delivery. As a developer, a commit into application code will pass through the GitOps pipeline and end up in production Kubernetes cluster with a single approval click or code commit. 
-
-## Who is Bedrock for?
-_**TODO**_
 
 # Setup 
 
